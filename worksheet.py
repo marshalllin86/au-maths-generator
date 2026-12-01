@@ -96,7 +96,7 @@ def _linear_equation_question() -> Question:
     right_side = coefficient * solution + constant
     x_term = "x" if coefficient == 1 else "-x" if coefficient == -1 else f"{coefficient}x"
     sign = "+" if constant > 0 else "-"
-    prompt = f"Solve for x: {x_term} {sign} {abs(constant)} = {_fraction_text(right_side)}"
+    prompt = f"{x_term} {sign} {abs(constant)} = {_fraction_text(right_side)}"
     return Question(prompt, _fraction_text(solution), "simple_linear_equations")
 
 
