@@ -91,6 +91,8 @@ The GUI offers integer, fraction, percentage, and decimal addition, subtraction,
 
 The web generator also offers time and date word problems, plus 2D and 3D shape word problems. Shape practice covers polygon names from triangle through decagon (including rectangles and squares), sides, vertices/corners and angles, plus faces, edges and vertices of common 3D solids.
 
+The web generator also offers simple linear equations in the form `ax + b = c`. Coefficients and constants are integers; solutions are exact integers or fractions, with no decimal values.
+
 ## Original project
 
 This project builds on [januschung/math-worksheet-generator](https://github.com/januschung/math-worksheet-generator), licensed under GPL-2.0. Its original command-line generator remains in `run.py`; the new desktop workflow starts from `app.py`.

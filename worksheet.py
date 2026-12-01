@@ -33,6 +33,7 @@ SINGLE_CATEGORIES = {
     "文字应用题": "word_problems",
     "时间日期应用题": "time_date_word_problems",
     "二维和三维图形应用题": "shape_word_problems",
+    "简单一次方程": "simple_linear_equations",
     "百分数加法": "percent_add",
     "百分数减法": "percent_subtract",
     "百分数乘法": "percent_multiply",
@@ -79,6 +80,24 @@ def _random_fraction() -> Fraction:
     denominator = random.randint(2, 12)
     numerator = random.randint(1, denominator - 1)
     return Fraction(numerator, denominator)
+
+
+def _linear_equation_question() -> Question:
+    """Generate an integer-coefficient equation ax + b = c with an exact answer."""
+    coefficient = random.choice(tuple(range(-9, 0)) + tuple(range(1, 10)))
+    # Keep answers positive and vary between whole numbers and exact fractions.
+    if random.choice((True, False)):
+        solution = Fraction(random.randint(1, 20))
+    else:
+        denominator = random.randint(2, 9)
+        solution = Fraction(random.randint(1, 20), denominator)
+
+    constant = random.choice(tuple(range(-12, 0)) + tuple(range(1, 13)))
+    right_side = coefficient * solution + constant
+    x_term = "x" if coefficient == 1 else "-x" if coefficient == -1 else f"{coefficient}x"
+    sign = "+" if constant > 0 else "-"
+    prompt = f"Solve for x: {x_term} {sign} {abs(constant)} = {_fraction_text(right_side)}"
+    return Question(prompt, _fraction_text(solution), "simple_linear_equations")
 
 
 def _random_decimal() -> Decimal:
@@ -392,6 +411,8 @@ def generate_question(category: str) -> Question:
         return _time_date_word_problem()
     if category == "shape_word_problems":
         return _shape_word_problem()
+    if category == "simple_linear_equations":
+        return _linear_equation_question()
 
     if category == "integer_add_subtract":
         return generate_question(random.choice(("integer_add", "integer_subtract")))
